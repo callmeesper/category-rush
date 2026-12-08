@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Category Rush</title>
+<!-- YouTube Playables SDK: must load before any game code -->
+<script src="https://www.youtube.com/game_api/v1"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- Loading splash (shown at first frame, removed right before gameReady) -->
+  <div id="splash" class="screen">
+    <div class="logo"><span class="l1">CATEGORY</span><span class="l2">RUSH</span></div>
+    <div class="dots"><i></i><i></i><i></i></div>
+  </div>
+
+  <!-- Main menu -->
+  <section id="menu" class="screen hidden">
+    <div id="floaters" aria-hidden="true"></div>
+    <div class="menu-inner">
+      <div class="logo"><span class="l1">CATEGORY</span><span class="l2">RUSH</span></div>
+      <p class="tag">Sort every item into the right category.<br>Keep your streak alive. Beat the clock.</p>
+      <button id="btn-play" class="btn primary" type="button">PLAY</button>
+      <div class="bestline">Best score <b id="menu-best">0</b></div>
+      <ul class="how">
+        <li><span>👀</span>Read the item</li>
+        <li><span>👆</span>Tap its category</li>
+        <li><span>🔥</span>Chain a streak for ×5</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Game -->
+  <section id="game" class="screen hidden">
+    <header id="hud">
+      <div class="stat left"><span class="lab">SCORE</span><span id="score" class="val">0</span></div>
+      <div class="stat mid"><span class="lab">TIME</span><span id="timeTxt" class="val">0:45</span></div>
+      <div class="stat right"><span class="lab" id="streakLab">STREAK</span><span class="val"><span id="streakTxt">0</span><em id="mult">×1</em></span></div>
+    </header>
+    <div id="timebar"><i id="fill"></i></div>
+    <main id="stage">
+      <div id="toast" class="toast"></div>
+      <div id="card" class="card"><span class="emo" id="cardEmo"></span><span class="word" id="cardWord"></span></div>
+      <div id="cd" class="cd"></div>
+    </main>
+    <nav id="bins" aria-label="Categories"></nav>
+  </section>
+
+  <!-- Game over -->
+  <section id="over" class="screen hidden">
+    <div class="panel">
+      <div class="over-title" id="ov-title">TIME'S UP</div>
+      <div class="newbest hidden" id="ov-new">★ NEW BEST ★</div>
+      <div class="over-score" id="ov-score">0</div>
+      <div class="over-sub">Best <b id="ov-best">0</b></div>
+      <div class="stats">
+        <div><b id="st-correct">0</b><span>Correct</span></div>
+        <div><b id="st-acc">0%</b><span>Accuracy</span></div>
+        <div><b id="st-streak">0</b><span>Best streak</span></div>
+      </div>
+      <div class="chips" id="ov-cats"></div>
+      <div class="row">
+        <button id="btn-again" class="btn primary" type="button">PLAY AGAIN</button>
+        <button id="btn-menu" class="btn ghost" type="button">HOME</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shown while YouTube has the game paused -->
+  <div id="pause" class="screen hidden"><div class="pause-box">PAUSED</div></div>
+</div>
+
+<script src="data.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
